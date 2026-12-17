@@ -2,9 +2,9 @@
 
 """
     from cache_simulator import Cache, getIndex, getTag
-    from dataset import Dataset
+    from data_loader import DataLoader
 
-    trace = Dataset(
+    trace = DataLoader(
         "data/champsim-dpc3/400.perlbench-41B.champsimtrace.xz",
         max_instructions=10,
     )
@@ -31,7 +31,7 @@ import struct
 _RECORD = struct.Struct("<Q8x2Q4Q")
 
 
-class Dataset:
+class DataLoader:
     """Yield (accessType, address) pairs from one .champsimtrace.xz file."""
 
     def __init__(self, path, max_instructions=None):
