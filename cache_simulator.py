@@ -1,8 +1,8 @@
-"""32-bit split I/D cache simulator, converted from the original C code."""
+"""64-bit split I/D cache simulator, converted from the original C code."""
 
 from dataclasses import dataclass, field
 
-ADDRESS_BITS = 32
+ADDRESS_BITS = 64
 
 
 @dataclass
@@ -97,10 +97,10 @@ def initCache(cache):
 
 
 def getIndex(address, cache):
-    #32-bit 주소에서 Set Index 추출
+    #64-bit 주소에서 Set Index 추출
     return (address >> cache.offsetBits) & (cache.numSets - 1)
 
 
 def getTag(address, cache):
-    #32-bit 주소에서 Tag 추출
+    #64-bit 주소에서 Tag 추출
     return address >> (cache.offsetBits + cache.indexBits)
