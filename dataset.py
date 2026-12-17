@@ -1,5 +1,28 @@
 """Stream ChampSim instruction records as cache accesses."""
 
+"""
+    from cache_simulator import Cache, getIndex, getTag
+    from dataset import Dataset
+
+    trace = Dataset(
+        "data/champsim-dpc3/400.perlbench-41B.champsimtrace.xz",
+        max_instructions=10,
+    )
+    instruction_cache = Cache(cacheSize=16, blockSize=64, associativity=4)
+    data_cache = Cache(cacheSize=16, blockSize=64, associativity=4)
+
+    for accessType, address in trace:
+        cache = instruction_cache if accessType == 2 else data_cache
+        print(accessType, hex(address), getIndex(address, cache), hex(getTag(address, cache)))
+"""
+
+"""
+레코드마다 명령어 인출(`2`), 데이터 읽기(`0`), 데이터 쓰기(`1`) 순으로 반환한다.
+값이 `0`인 주소는 건너뛰고, 나머지 주소는 원본 64비트 값으로 유지한다.
+`max_instructions`는 반환한 접근 수가 아닌 처리할 명령어 레코드 수를 제한한다.
+생략하면 파일 끝까지 순회한다. 압축 파일은 순회 중에 레코드 단위로 읽는다.
+"""
+
 import lzma
 import struct
 
@@ -32,7 +55,7 @@ class Dataset:
 
                 ip, write0, write1, *source_memory = _RECORD.unpack(record)
                 instructions += 1
-                
+
                 if ip:
                     yield 2, ip
                 for address in source_memory:

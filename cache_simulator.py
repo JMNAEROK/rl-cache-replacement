@@ -1,4 +1,4 @@
-"""64-bit split I/D cache simulator, converted from the original C code."""
+"""64-bit split I/D cache simulator"""
 
 from dataclasses import dataclass, field
 
